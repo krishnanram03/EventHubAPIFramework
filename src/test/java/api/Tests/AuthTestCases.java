@@ -32,7 +32,7 @@ public class AuthTestCases
 		tok.getSuite().setAttribute("token", token);
 	}
 	
-	@Test(priority=1)
+	@Test(priority=1,groups="Login")
 	public void userLogin()
 	{
 	res=AuthenticationEndpoints.userLoginEndpoint(authdata);

@@ -1,6 +1,5 @@
 package api.Payloads;
 
-import java.util.Date;
 
 public class EventsPojo {
 	String title;
@@ -8,7 +7,7 @@ public class EventsPojo {
 	String category;
 	String venue;
 	String city;
-	Date eventDate;
+	String eventDate;
 	int price;
 	int totalSeats;
 	String imageUrl="https://example.com/banner.jpg";
@@ -43,10 +42,10 @@ public class EventsPojo {
 	public void setCity(String city) {
 		this.city = city;
 	}
-	public Date getEventDate() {
+	public String getEventDate() {
 		return eventDate;
 	}
-	public void setEventDate(Date eventDate) {
+	public void setEventDate(String eventDate) {
 		this.eventDate = eventDate;
 	}
 	public int getPrice() {

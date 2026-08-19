@@ -20,5 +20,9 @@ public class Routes
 	public static String bookingsUrl=BASE_URL + "bookings" ;
 	public static String bookingByRefUrl=BASE_URL + "bookings/ref/{booking_ref}" ;
 	public static String bookingDetailUrl=BASE_URL + "bookings/{id}";
+	
+	//Email and Password Details
+	public static String email;
+	public static String password;
 
 }
