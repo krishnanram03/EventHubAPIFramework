@@ -3,14 +3,9 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="api.Tests.AuthTestCases">
-        <methods>
-          <include name="userLogin"/>
-          <include name="beforeTest"/>
-        </methods>
-      </class> <!-- api.Tests.AuthTestCases -->
       <class name="api.Tests.EventsTest">
         <methods>
+          <include name="eventDetailsUpdation"/>
           <include name="eventCreation"/>
         </methods>
       </class> <!-- api.Tests.EventsTest -->

@@ -1,12 +1,12 @@
 package api.Tests;
 
 import org.testng.Assert;
-import org.testng.ITestContext;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 import com.github.javafaker.Faker;
 import api.Endpoints.AuthenticationEndpoints;
 import api.Payloads.AuthenticationPojo;
+import api.Utils.TestDataStore;
 import io.restassured.response.Response;
 
 public class AuthTestCases 
@@ -20,7 +20,7 @@ public class AuthTestCases
 	AuthenticationPojo authdata;
 	
 	@BeforeClass()
-	public void beforeTest(ITestContext tok)
+	public void beforeTest()
 	{
 		fk=new Faker();
 		email=fk.internet().emailAddress();
@@ -29,7 +29,6 @@ public class AuthTestCases
 		authdata.setEmail(email);
 		authdata.setPassword(password);;
 		res=AuthenticationEndpoints.userRegisterEndpoint(authdata);
-		tok.getSuite().setAttribute("token", token);
 	}
 	
 	@Test(priority=1,groups="Login")
@@ -38,6 +37,7 @@ public class AuthTestCases
 	res=AuthenticationEndpoints.userLoginEndpoint(authdata);
 	res.then().log().all();
 	token=res.jsonPath().getString("token");
+	TestDataStore.set(TestDataStore.TOKEN, token);
     Assert.assertEquals(res.getStatusCode(), 200);
     Assert.assertTrue(res.jsonPath().get("success"));
 	}

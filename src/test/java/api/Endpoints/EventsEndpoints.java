@@ -33,12 +33,13 @@ public class EventsEndpoints
 		return res;
 	}
 
-	public static Response updateEventDetails(EventsPojo payload,String token)
+	public static Response updateEventDetails(EventsPojo payload,String token,String eventId)
 	{
 		Response res=given()
 				.contentType(ContentType.JSON)
 				.accept(ContentType.JSON)
 				.body(payload)
+				.pathParam("id",eventId)
 				.header("Authorization","Bearer "+token)
 				.when()
 				.put(Routes.eventsDetailUrl);
